@@ -1,2 +1,2 @@
-import Invitation from "../components/Invitation";
-export default function Page() { return <Invitation />; }
+import JainInvitation from "../components/JainInvitation";
+export default function Page() { return <JainInvitation />; }

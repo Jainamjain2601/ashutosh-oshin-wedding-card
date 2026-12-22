@@ -1,6 +1,6 @@
 import { EB_Garamond, Pinyon_Script, Noto_Serif_Devanagari, Italiana, Great_Vibes, Cinzel } from "next/font/google";
-import "./globals.css";
-import { site } from "../site.config";
+import "./jain.css";
+import { card } from "../content/gandhi-card";
 
 const body = EB_Garamond({ subsets: ["latin"], variable: "--f-body" });
 const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--f-script" });
@@ -10,14 +10,14 @@ const vibes = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--f-vi
 const cinzel = Cinzel({ subsets: ["latin"], variable: "--f-cinzel" });
 
 export const metadata = {
-  title: `${site.groom} weds ${site.bride} — Wedding Invitation`,
-  description: `You are invited to the wedding of ${site.groom} & ${site.bride}, ${site.dateLabel}.`,
+  title: `${card.family} — विवाह निमंत्रण`,
+  description: `${card.family} · ${card.dateLabel} · ${card.venue.name}, ${card.venue.address}`,
 };
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#fdeee0" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#fff9ee" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="hi">
       <body className={`${body.variable} ${script.variable} ${deva.variable} ${display.variable} ${vibes.variable} ${cinzel.variable}`}>{children}</body>
     </html>
   );
