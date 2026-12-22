@@ -93,7 +93,7 @@ function TempleBells({ active }) {
 
 function Hero({ sceneRef, scrollYProgress, entered }) {
   const reduced = useReducedMotion();
-  const cloudX = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+
   const floralY = useTransform(scrollYProgress, [0, 1], [0, -35]);
   const coupleY = useTransform(scrollYProgress, [0, 1], ["0%", "-40%"]);
   const coupleScale = useTransform(scrollYProgress, [0, 1], [1, 0.72]);
@@ -101,12 +101,10 @@ function Hero({ sceneRef, scrollYProgress, entered }) {
   const cueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
   return <section ref={sceneRef} className="j-hero" aria-label="गांधी परिवार का विवाह निमंत्रण">
     <div className="j-hero-stage">
-      <TempleScene progress={scrollYProgress} reduced={reduced} />
-      <motion.div className="j-hero-clouds" style={reduced ? undefined : { x: cloudX }}>
-        <motion.img src="/a/clouds.webp" alt=""
-          animate={{ x: entered && !reduced ? ["0%", "12%"] : "0%" }}
-          transition={{ duration: 18, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }} />
-      </motion.div>
+      <div className="j-hero-art">
+        <img className="j-landscape" src="/a/hero-landscape.webp" alt="" />
+        <img className="j-courtyard" src="/a/hero-courtyard.webp" alt="झील के बीच संगमरमर का पथ जैन मंदिर की सीढ़ियों तक जाता है" />
+      </div>
       <div className="j-hero-vignette" />
       <motion.div className="j-hero-florals" style={reduced ? undefined : { y: floralY }}>
         <TempleBells active={entered && !reduced} />

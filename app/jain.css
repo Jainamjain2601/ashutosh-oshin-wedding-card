@@ -147,20 +147,10 @@ main { overflow: clip; }
 }
 
 .j-hero { height: 150svh; align-items: flex-start; overflow: clip; }
-.j-hero-stage { position: sticky; top: 0; isolation: isolate; }
-.j-hero-temple { z-index: -2; will-change: transform; }
-.j-hero-clouds {
-  position: absolute;
-  z-index: -1;
-  top: 14%;
-  left: -16%;
-  width: 132%;
-  height: auto;
-  opacity: .24;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  will-change: transform;
-}
+.j-hero-stage { position: sticky; top: 0; isolation: isolate; width: min(100vw, calc(100dvh * 941 / 1672)); container-type: inline-size; }
+.j-hero-art { position: absolute; inset: 0; z-index: -2; }
+.j-landscape { width: 100%; height: calc(100% - 78.96cqw); }
+.j-courtyard { position: absolute; width: 100%; height: auto; bottom: 0; left: 0; }
 .j-hero-vignette {
   position: absolute;
   inset: 0;
