@@ -13,6 +13,7 @@ export const card = {
   // --- Couple (MISSING — fill from client) ---
   groom: "",   // वर का नाम
   bride: "",   // वधू का नाम
+  photos: { main: "", gallery: [] }, // Add real couple photos here when supplied.
 
   // --- Invocation (श्री गणेश वंदना) ---
   invocation: "॥ श्री गणेशाय नमः ॥",
