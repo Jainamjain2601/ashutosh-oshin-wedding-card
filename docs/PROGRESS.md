@@ -2,9 +2,30 @@
 
 ## Resume here
 
-Use the working tree including staged changes. The second commit was interrupted. Check git status before continuing. Work section by section, starting from the temple. Music stays off.
+Check Git before continuing. The invitation preview runs at `http://127.0.0.1:3001`. Work section by section, starting from the temple. Music stays off.
 
-TempleScene in components/JainInvitation.jsx renders the same two layers behind the gate and in the scrolling hero. The new valley-master.webp (source valley-master.png) contains no building. The transparent jain-temple-facade.webp sits on the bridge landing at 50% x and 56% y. The parent scales from 1.12 to 1.20 and rises 4% on scroll. The temple grows independently by another 13% around its base. The couple is a separate still cutout moving in perspective. The bells and clouds move independently after the doors open. Check this on physical phones before delivery.
+The version chooser is in the top-left corner. Version 1 is the earlier card. `?version=2` opens the new temple composition, and `?version=3` previews the restyled corner frame on desktop and phone. Tap either preview to enlarge it. Wait for the user's review before applying the new frame to Version 2.
+
+Version 2 reveals the actual hero behind the moving doors. The camera pushes gently from 0.935× to 1× as the doors open, and the frame fades away while the temple stays in place. The temple, stairs, courtyard, lotus lake, and bridge are one foreground per layout, sized at their original proportions. Desktop extends the outer lake edges separately at wide ratios. The side trees and the greener mountains drift at different rates. The clear sky above the temple leaves more space below the title. The gate handoff also works with reduced motion.
+
+V2 illustration masters are `public/a/hero/temple-v2-desktop-master.png` and `temple-v2-mobile-master.png`, with corresponding WebP files. Built-in ImageGen was directed to create an original broad, carved ivory Jain temple with a small dhwaja, a single centered path, and transparent margins above the waterline. The mobile version uses shorter wings and a longer bridge so the full spire and temple fit on a phone. `mountains-v2-master.png` is the more verdant mountain treatment with low valley mist. Reviewed through the gate at 1440, 430, 390, and 360 pixels. See `docs/previews/temple-v2-desktop.jpg`, `docs/previews/temple-v2-mobile.jpg`, and `docs/previews/temple-v2-opening.jpg`.
+
+The chosen direction for the Version 3 review is saved as `public/a/hero/floral-corners-v2-desktop-master.png` and `floral-corners-v2-mobile-master.png`, with corresponding WebP files. ImageGen edited the existing silhouettes and open centers to have pale carved lotus and jali panels, fine antique gold edging, and restrained white flowers with sage leaves. The earlier standalone options are retained as `toran-marble`, `toran-jasmine`, and `toran-woven` for reference.
+
+The gate still uses the original valley and temple reveal. The scrolling hero has independent sky, sun, clouds, mountain, mist and grove layers. On phones the enlarged temple and path use the existing combined artwork. On wide screens the higher-resolution original façade sits on a new landscape terrace, with the same fixed scale as its stairs and bridge. The tighter mobile flower arch becomes corner artwork on wide screens. The small dhwaja sits directly above the spire. The birds drift in the hero sky, respond to mouse movement only in the sky area, and stay still with reduced motion. Check on physical phones before delivery.
+
+### Artwork for the local hero pass
+
+The built-in ImageGen tool produced the transparent PNG masters below. The WebP copies are used on the site. The supplied temple façade and floral artwork are reused.
+
+| Master under `public/a/hero/` | Prompt direction |
+| --- | --- |
+| `mountains-master.png` | Isolate a warm Aravalli range with crisp rocky ridges, angular silhouettes, individual trees, and light mist below the peaks. Transparent sky. |
+| `grove-master.png` | Create a transparent grove with warmer golden foliage. Taller natural trees on the sides and lower shrubs across the middle, behind the temple. |
+| `walkway-wide-master.png` | Retain the existing widescreen bridge, lotus lake, shoreline, and warm marble. Remove the tower and steps and leave a clear landing for the original carved façade. Transparent sky. |
+| `clouds-master.png` | Three separated cloud clusters in cream and apricot dawn light, with clear edges on transparent alpha. |
+
+The dhwaja is a small rectangular red and ivory pennant, informed by [photographs of a Palitana temple](https://apurvasheth.wordpress.com/2016/09/11/palitana-town-of-temples/) and the [Jinmandir brochure](https://1342372186.rsc.cdn77.org/common/jinmandir_brochure_english_11_03_2022.pdf#page=11). Confirm the exact flag design with the family if they have a specific temple in mind.
 
 The prayer and welcome now share a scalloped arch leading to the peacock bridge. Six event frames read left to right by date. The mandap leads to the name placeholders and gallery. Replace the four dark blanks through photos.main and photos.gallery in content/gandhi-card.js. The countdown ends in the lotus pond scene. Production build passed. Mobile review used Chrome emulation at 320 × 700 and 390 × 844. No physical phone test yet.
 
@@ -56,4 +77,4 @@ Last updated: 22 December 2026. Read this file, then `docs/CODEX_BRIEF.md` and `
 
 ## Next review
 
-Review the updated phone previews with the user and refine the gate/temple camera, couple scale, and title timing first. The user explicitly asked to work one section at a time. The subsequent sections and empty photo slots can be refined afterward. Preserve the exact Devanagari source strings in `content/gandhi-card.js`. A real device check is still useful before delivery.
+Review the local hero and its saved phone and desktop previews. The next visual pass is the walkway into the blessing. Review gate timing and loading separately. Preserve the exact Devanagari source strings in `content/gandhi-card.js`.

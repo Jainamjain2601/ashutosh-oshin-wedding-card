@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { card } from "../content/gandhi-card";
 import { useCountdown } from "./hooks";
+import ToranTrials from "./ToranTrials";
 
 function TempleScene({ opening, progress, reduced }) {
   const gate = opening !== undefined;
@@ -23,6 +24,16 @@ function TempleScene({ opening, progress, reduced }) {
   </motion.div>;
 }
 const ease = [0.22, 1, 0.36, 1];
+const wideHero = "(min-width: 760px) and (min-aspect-ratio: 6/5)";
+const v2DoorDuration = 2.75;
+const v2ExitDuration = 0.85;
+const skyBirds = [
+  { left: "8%", top: "52%", width: 15, delay: "-.2s" },
+  { left: "15%", top: "41%", width: 12, delay: "-1.1s" },
+  { left: "20%", top: "54%", width: 10, delay: "-.7s" },
+  { left: "74%", top: "40%", width: 10, delay: "-1.6s" },
+  { left: "81%", top: "30%", width: 14, delay: "-.5s" },
+];
 const ornament = <svg className="j-ornament" viewBox="0 0 240 52" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
   <path d="M0 27h82m76 0h82" />
   <path d="M120 37c-8-7-10-16 0-30 10 14 8 23 0 30Z" />
@@ -38,17 +49,19 @@ function Reveal({ children, className = "", delay = 0 }) {
     transition={{ duration: 0.9, delay, ease }}>{children}</motion.div>;
 }
 
-function Gate({ opening, onTap, onOpened, progress }) {
+function Gate({ opening, onTap, onOpened, progress, version }) {
   const reduced = useReducedMotion();
-  const swing = { duration: 3.55, ease: [0.3, 0.04, 0.16, 1] };
-  return <motion.section className="j-gate" aria-label="विवाह निमंत्रण का प्रवेश द्वार"
-    initial={{ opacity: 1 }} exit={{ opacity: 0, scale: reduced ? 1 : 1.025 }}
-    transition={{ duration: reduced ? 0 : 0.85, ease }}>
+  const sharedScene = version === "2";
+  const swing = { duration: sharedScene ? v2DoorDuration : 3.55, ease: [0.3, 0.04, 0.16, 1] };
+  return <motion.section className="j-gate" data-shared-scene={sharedScene} aria-label="विवाह निमंत्रण का प्रवेश द्वार"
+    initial={{ opacity: 1 }}
+    exit={{ opacity: 0, scale: reduced ? 1 : sharedScene ? 1.10 : 1.025 }}
+    transition={{ duration: reduced ? 0 : v2ExitDuration, ease }}>
     <div className="j-gate-stage">
       <div className="j-gate-reveal">
-        <TempleScene opening={opening} progress={progress} />
+        {!sharedScene && <TempleScene opening={opening} progress={progress} />}
         <motion.div className="j-gate-light" initial={{ opacity: 0, scaleX: 0.1 }}
-          animate={{ opacity: opening ? 0.68 : 0, scaleX: opening ? 1 : 0.1 }}
+          animate={{ opacity: opening ? (sharedScene ? 0.22 : 0.68) : 0, scaleX: opening ? 1 : 0.1 }}
           transition={{ duration: 2.8, delay: opening ? 0.35 : 0, ease }} />
       </div>
       <div className="j-gate-doors" aria-hidden="true">
@@ -91,28 +104,100 @@ function TempleBells({ active }) {
   </div>;
 }
 
-function Hero({ sceneRef, scrollYProgress, entered }) {
+function Hero({ sceneRef, scrollYProgress, opening, entered, version }) {
   const reduced = useReducedMotion();
-
+  const sharedScene = version === "2";
+  const stageRef = useRef(null);
+  const inView = useInView(stageRef);
+  const animateBirds = entered && inView && !reduced;
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const birdX = useSpring(pointerX, { stiffness: 55, damping: 20 });
+  const birdY = useSpring(pointerY, { stiffness: 55, damping: 20 });
+  const skyY = useTransform(scrollYProgress, [0, 1], [0, -8]);
+  const sunY = useTransform(scrollYProgress, [0, 1], [0, -14]);
+  const cloudX = useTransform(scrollYProgress, [0, 1], [0, 45]);
+  const mountainY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+  const groveY = useTransform(scrollYProgress, [0, 1], [0, -17]);
+  const closerGroveY = useTransform(scrollYProgress, [0, 1], [0, -48]);
   const floralY = useTransform(scrollYProgress, [0, 1], [0, -35]);
   const coupleY = useTransform(scrollYProgress, [0, 1], ["0%", "-40%"]);
   const coupleScale = useTransform(scrollYProgress, [0, 1], [1, 0.72]);
   const titleOpacity = useTransform(scrollYProgress, [0, 0.1, 0.4], [1, 1, 0]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
-  return <section ref={sceneRef} className="j-hero" aria-label="गांधी परिवार का विवाह निमंत्रण">
-    <div className="j-hero-stage">
-      <div className="j-hero-art">
-        <img className="j-landscape" src="/a/hero-landscape.webp" alt="" />
-        <img className="j-courtyard" src="/a/hero-courtyard.webp" alt="झील के बीच संगमरमर का पथ जैन मंदिर की सीढ़ियों तक जाता है" />
+
+  function steerBirds(event) {
+    if (!animateBirds || event.pointerType !== "mouse") return;
+    const sky = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - sky.left) / sky.width - 0.5) * 54);
+    pointerY.set(((event.clientY - sky.top) / sky.height - 0.5) * 24);
+  }
+
+  function recenterBirds() {
+    pointerX.set(0);
+    pointerY.set(0);
+  }
+
+  return <section ref={sceneRef} className="j-hero" data-intro={sharedScene && !entered} aria-label="गांधी परिवार का विवाह निमंत्रण">
+    <div className="j-hero-stage" ref={stageRef}>
+      <div className="j-hero-camera" data-shared-scene={sharedScene} data-moving={opening || entered}>
+        <div className="j-hero-art">
+          <motion.img className="j-hero-sky" src="/a/sky.webp" alt=""
+            style={reduced ? undefined : { y: skyY }} />
+          <motion.img className="j-hero-sun" src="/a/sun.webp" alt=""
+            style={reduced ? undefined : { y: sunY }} />
+          <motion.img className="j-hero-clouds" src="/a/hero/clouds.webp" alt=""
+            style={reduced ? undefined : { x: cloudX }} />
+          <motion.div className="j-hero-birds" aria-hidden="true" data-flying={animateBirds}
+            style={reduced ? undefined : { x: birdX, y: birdY }}>
+            <div className="j-flock">
+              {skyBirds.map(({ delay, ...position }) =>
+                <span key={position.left} className="j-bird" style={{ ...position, "--flap-delay": delay }} />)}
+            </div>
+          </motion.div>
+          <motion.img className="j-hero-mountains" src={sharedScene ? "/a/hero/mountains-v2.webp" : "/a/hero/mountains.webp"} alt=""
+            style={reduced ? undefined : { y: mountainY }} />
+          <div className={sharedScene ? "j-valley-mist j-valley-mist-v2" : "j-valley-mist"} />
+          <motion.img className={sharedScene ? "j-hero-grove j-hero-grove-v2" : "j-hero-grove"}
+            src="/a/hero/grove.webp" alt=""
+            style={reduced ? undefined : { y: sharedScene ? closerGroveY : groveY }} />
+          {sharedScene ? (
+            <picture className="j-courtyard j-courtyard-v2">
+              <source media={wideHero} srcSet="/a/hero/temple-v2-desktop.webp" />
+              <img className="j-courtyard-ground" src="/a/hero/temple-v2-mobile.webp"
+                alt="संगमरमर की सीढ़ियों और कमल सरोवर के पथ के साथ जैन मंदिर" />
+            </picture>
+          ) : (
+            <div className="j-courtyard">
+              <picture>
+                <source media={wideHero} srcSet="/a/hero/walkway-wide.webp" />
+                <img className="j-courtyard-ground" src="/a/hero-courtyard.webp"
+                  alt="झील के बीच संगमरमर का पथ जैन मंदिर की सीढ़ियों तक जाता है" />
+              </picture>
+              <picture className="j-desktop-temple">
+                <source media={wideHero} srcSet="/a/jain-temple-facade.webp" />
+                <img alt="" />
+              </picture>
+              <span className="j-temple-flag" aria-hidden="true" />
+            </div>
+          )}
+        </div>
+        <motion.img className="j-hero-couple" src="/a/couple-back.webp"
+          alt="मंदिर की ओर जाते दूल्हा और दुल्हन का पीछे से दृश्य"
+          style={reduced ? undefined : { y: coupleY, scale: coupleScale }} />
       </div>
       <div className="j-hero-vignette" />
-      <motion.div className="j-hero-florals" style={reduced ? undefined : { y: floralY }}>
+      <div className="j-sky-tracking" aria-hidden="true"
+        onPointerMove={steerBirds} onPointerLeave={recenterBirds} />
+      <motion.div className="j-hero-florals" style={reduced ? undefined : { y: floralY }}
+        initial={false} animate={sharedScene ? { opacity: entered ? 1 : 0 } : { opacity: 1 }}
+        transition={{ duration: reduced ? 0 : 0.65, ease }}>
         <TempleBells active={entered && !reduced} />
-        <img src="/a/florals-top.webp" alt="" />
+        <picture className="j-hero-frame">
+          <source media={wideHero} srcSet="/a/florals-corners.webp" />
+          <img src="/a/florals-top.webp" alt="" />
+        </picture>
       </motion.div>
-      <motion.img className="j-hero-couple" src="/a/couple-back.webp"
-        alt="मंदिर की ओर जाते दूल्हा और दुल्हन का पीछे से दृश्य"
-        style={reduced ? undefined : { y: coupleY, scale: coupleScale }} />
       <motion.div className="j-hero-copy deva" style={reduced ? undefined : { opacity: titleOpacity }}>
         <motion.div initial={false} animate={{ opacity: entered ? 1 : 0, y: entered || reduced ? 0 : 10 }}
           transition={{ duration: reduced ? 0 : 1.15, ease }}>
@@ -218,29 +303,88 @@ function Countdown() {
   </section>;
 }
 
-export default function JainInvitation() {
+function VersionPicker({ version, onSelect }) {
+  const choices = useRef(null);
+
+  return (
+    <div className="j-version-picker" lang="en">
+      <button type="button" className="j-version-button" popoverTarget="j-version-options">
+        Version {version}
+        <span className="j-version-chevron" aria-hidden="true" />
+      </button>
+      <div id="j-version-options" className="j-version-options" popover="auto"
+        ref={choices} role="group" aria-label="Choose invitation version">
+        {["1", "2", "3"].map(option => (
+          <button key={option} type="button" aria-pressed={version === option} onClick={() => {
+            onSelect(option);
+            choices.current.hidePopover();
+          }}>
+            Version {option}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function InvitationScene({ version }) {
   const sceneRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: sceneRef, offset: ["start start", "end end"] });
   const [opening, setOpening] = useState(false);
   const [entered, setEntered] = useState(false);
+  const [gateGone, setGateGone] = useState(false);
   const reduced = useReducedMotion();
+  const scrollLocked = !entered || (version === "2" && !gateGone);
   useEffect(() => {
-    if (entered) return;
+    if (!scrollLocked) return;
     window.scrollTo(0, 0);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = previous; };
-  }, [entered]);
+  }, [scrollLocked]);
   const open = () => {
     if (opening) return;
     if (reduced) { setEntered(true); return; }
     setOpening(true);
   };
-  return <main>
+  return <>
     <div inert={!entered}>
-    <Hero entered={entered} sceneRef={sceneRef} scrollYProgress={scrollYProgress} /><Invocation /><Events /><Couple /><Gallery />
-    <Venue /><Baraat /><Countdown />
+      <Hero opening={opening} entered={entered} sceneRef={sceneRef} scrollYProgress={scrollYProgress} version={version} />
+      <Invocation /><Events /><Couple /><Gallery /><Venue /><Baraat /><Countdown />
     </div>
-    <AnimatePresence>{!entered && <Gate progress={scrollYProgress} opening={opening} onTap={open} onOpened={() => setEntered(true)} />}</AnimatePresence>
+    <AnimatePresence onExitComplete={() => setGateGone(true)}>
+      {!entered && <Gate progress={scrollYProgress} opening={opening} onTap={open}
+        onOpened={() => setEntered(true)} version={version} />}
+    </AnimatePresence>
+  </>;
+}
+
+export default function JainInvitation() {
+  const [version, setVersion] = useState("1");
+  useEffect(() => {
+    function syncVersion() {
+      const selected = new URLSearchParams(window.location.search).get("version");
+      setVersion(selected === "2" || selected === "3" ? selected : "1");
+    }
+    syncVersion();
+    window.addEventListener("popstate", syncVersion);
+    return () => window.removeEventListener("popstate", syncVersion);
+  }, []);
+  useEffect(() => {
+    if (version === "3") window.scrollTo(0, 0);
+  }, [version]);
+
+  function selectVersion(selected) {
+    if (selected === version) return;
+    const url = new URL(window.location.href);
+    if (selected === "1") url.searchParams.delete("version");
+    else url.searchParams.set("version", selected);
+    window.history.pushState(null, "", url);
+    setVersion(selected);
+  }
+
+  return <main data-version={version}>
+    <VersionPicker version={version} onSelect={selectVersion} />
+    {version === "3" ? <ToranTrials family={card.family} /> : <InvitationScene version={version} />}
   </main>;
 }

@@ -21,7 +21,161 @@ button { font: inherit; }
 .deva { font-family: var(--f-deva), serif; }
 main { overflow: clip; }
 
-/* The gate and hero share the same 941:1672 canvas and centered crop. */
+.j-version-picker {
+  --version-top: max(.75rem, env(safe-area-inset-top));
+  --version-left: max(.75rem, env(safe-area-inset-left));
+  color: var(--j-wine);
+  font: 500 .875rem/1.25 system-ui, sans-serif;
+}
+.j-version-button, .j-version-options {
+  position: fixed;
+  left: var(--version-left);
+  color: inherit;
+  background: var(--j-paper);
+  border: 1px solid #d0ad72;
+  box-shadow: 0 4px 15px #48342124;
+}
+.j-version-button {
+  z-index: 100;
+  top: var(--version-top);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  height: 2.75rem;
+  padding: 0 .85rem;
+  border-radius: .55rem;
+  cursor: pointer;
+}
+.j-version-chevron {
+  width: .42rem;
+  height: .42rem;
+  margin-bottom: .2rem;
+  border-bottom: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  rotate: 45deg;
+}
+.j-version-options {
+  inset: calc(var(--version-top) + 3rem) auto auto var(--version-left);
+  min-width: 8rem;
+  margin: 0;
+  padding: .25rem;
+  border-radius: .55rem;
+}
+.j-version-options button {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 .65rem;
+  border: 0;
+  border-radius: .35rem;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.j-version-options button:hover, .j-version-options button[aria-pressed="true"] { background: #f3e4cc; }
+.j-version-options button[aria-pressed="true"] { font-weight: 650; }
+.j-version-picker button:focus-visible { outline: 2px solid var(--j-wine); outline-offset: 2px; }
+
+.j-toran-trials {
+  min-height: 100svh;
+  padding: 5.25rem max(1rem, 4vw) 3rem;
+  background: #faf2e4;
+  color: var(--j-wine);
+}
+.j-toran-trials > header { max-width: 94rem; margin: 0 auto 1.5rem; }
+.j-toran-trials h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.03; font-weight: 600; }
+.j-toran-trials header p { margin: .55rem 0 0; color: var(--j-ink); font-size: 1.12rem; }
+.j-toran-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.75rem, 2vw, 1.6rem);
+  max-width: 94rem;
+  margin: 0 auto;
+}
+.j-toran-option {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  color: inherit;
+  background: #fffbf3;
+  border: 1px solid #d6bd93;
+  border-radius: .6rem;
+  cursor: zoom-in;
+}
+.j-toran-option:hover { border-color: var(--j-gold); }
+.j-toran-option:focus-visible, .j-toran-dialog button:focus-visible { outline: 2px solid var(--j-wine); outline-offset: 3px; }
+.j-toran-option-copy { display: block; padding: .65rem 1rem .85rem; }
+.j-toran-option-copy strong { font-size: 1.34rem; }
+.j-toran-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  background: #f8dfbe url(/a/sky.webp) center / cover;
+}
+.j-toran-preview img { position: absolute; width: 100%; height: auto; }
+.j-toran-preview .j-toran-terrain { bottom: 4%; }
+.j-toran-preview .j-toran-temple { top: 20%; }
+.j-toran-preview .j-toran-trial-art { top: 0; }
+.j-toran-family {
+  position: absolute;
+  top: 29%;
+  inset-inline: 3%;
+  text-align: center;
+  font-size: max(.88rem, 4.15cqw);
+  font-weight: 600;
+}
+.j-toran-dialog {
+  width: min(64rem, calc(100vw - 1.25rem), 127dvh);
+  max-height: calc(100dvh - 1.25rem);
+  padding: 0;
+  border: 1px solid #d6bd93;
+  border-radius: .6rem;
+  background: #fffbf3;
+  color: var(--j-wine);
+}
+.j-toran-dialog:has(.j-toran-preview[data-size="phone"]) {
+  width: min(26rem, calc(100vw - 1.25rem), 70dvh);
+}
+.j-toran-dialog::backdrop { background: #271710b8; }
+.j-toran-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem 1rem;
+}
+.j-toran-dialog h2 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.5rem); }
+.j-toran-dialog button {
+  padding: .45rem .7rem;
+  border: 1px solid #d0ad72;
+  border-radius: .4rem;
+  background: #fffbf3;
+  color: inherit;
+  cursor: pointer;
+}
+.j-toran-preview[data-size="phone"] { aspect-ratio: 5 / 6; }
+.j-toran-preview[data-size="phone"] .j-toran-temple {
+  top: auto;
+  bottom: 0;
+  height: 86%;
+  object-fit: cover;
+  object-position: center top;
+}
+.j-toran-preview[data-size="phone"] .j-toran-terrain { bottom: 2%; height: 77%; }
+.j-toran-preview[data-size="phone"] .j-toran-family { top: 19%; }
+@media (max-width: 600px) {
+  .j-toran-grid { grid-template-columns: 1fr; }
+}
+
+/* The gate preserves its portrait composition at every width. */
 .j-gate, .j-hero {
   width: 100%;
   height: 100dvh;
@@ -31,6 +185,15 @@ main { overflow: clip; }
   background: radial-gradient(ellipse at 50% 42%, #fff6e5 0%, #e9d7bc 75%);
 }
 .j-gate { position: fixed; inset: 0; z-index: 80; }
+.j-gate[data-shared-scene="true"] {
+  --door-edge: max(0px, calc((100% - 100dvh * 941 / 1672) / 2));
+  background: linear-gradient(
+    90deg,
+    #ead9bd var(--door-edge),
+    transparent var(--door-edge) calc(100% - var(--door-edge)),
+    #ead9bd calc(100% - var(--door-edge))
+  );
+}
 .j-gate-stage, .j-hero-stage {
   position: relative;
   flex: none;
@@ -148,9 +311,184 @@ main { overflow: clip; }
 
 .j-hero { height: 150svh; align-items: flex-start; overflow: clip; }
 .j-hero-stage { position: sticky; top: 0; isolation: isolate; width: min(100vw, calc(100dvh * 941 / 1672)); container-type: inline-size; }
-.j-hero-art { position: absolute; inset: 0; z-index: -2; }
-.j-landscape { width: 100%; height: calc(100% - 78.96cqw); }
-.j-courtyard { position: absolute; width: 100%; height: auto; bottom: 0; left: 0; }
+.j-hero-camera { display: contents; }
+.j-hero-camera[data-shared-scene="true"] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  isolation: isolate;
+  transform-origin: 50% 62%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .j-hero-camera[data-shared-scene="true"] { transform: scale(.935); }
+  .j-hero-camera[data-shared-scene="true"][data-moving="true"] {
+    transform: scale(1);
+    transition: transform 3.2s cubic-bezier(.35, .07, .28, 1);
+  }
+}
+.j-hero[data-intro="true"] .j-scroll-cue { visibility: hidden; }
+.j-hero-art { position: absolute; inset: 0; z-index: -2; background: #f9e4c3; }
+.j-hero-art img { position: absolute; max-width: none; pointer-events: none; }
+.j-hero-sky { inset: 0; width: 100%; height: 76%; object-fit: cover; }
+.j-hero-sun { top: 24%; left: 43%; width: 55%; }
+.j-hero-clouds {
+  top: 12%;
+  left: -13%;
+  width: 126%;
+  opacity: .88;
+}
+.j-hero-mountains {
+  bottom: max(17%, calc(78.96cqw - 10%));
+  left: -12%;
+  width: 124%;
+  height: 69%;
+  filter: sepia(.13) saturate(1.12) brightness(1.07);
+}
+.j-valley-mist {
+  position: absolute;
+  inset: 37% -6% 29%;
+  background:
+    radial-gradient(ellipse at 12% 68%, #fff4db73, transparent 41%),
+    radial-gradient(ellipse at 84% 58%, #fff4db61, transparent 41%);
+}
+.j-hero-grove { bottom: 22%; left: -8%; width: 116%; height: 49%; }
+.j-valley-mist-v2 {
+  inset: 41% -8% 29%;
+  background:
+    radial-gradient(ellipse at 14% 49%, #ffefd072, transparent 42%),
+    radial-gradient(ellipse at 87% 65%, #fff2d876, transparent 39%);
+}
+.j-hero-grove.j-hero-grove-v2 {
+  bottom: 27%;
+  height: 44%;
+  mask-image: linear-gradient(90deg, #000 0 17%, transparent 34% 66%, #000 83% 100%);
+}
+.j-courtyard {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  aspect-ratio: 941 / 1471;
+  transform: scale(1.12);
+  transform-origin: 50% 49%;
+}
+.j-courtyard-ground { inset: 0; width: 100%; height: 100%; }
+.j-courtyard.j-courtyard-v2 {
+  height: auto;
+  aspect-ratio: 992 / 1585;
+  transform: none;
+}
+.j-desktop-temple { display: none; }
+.j-temple-flag {
+  position: absolute;
+  bottom: 96.35%;
+  left: 50%;
+  width: 1px;
+  height: clamp(9px, 1.7dvh, 17px);
+  background: #906138;
+}
+.j-temple-flag::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: clamp(8px, 1.35dvh, 14px);
+  height: 72%;
+  background: linear-gradient(90deg, #922c38, #b84e46 78%, #fff0d1 79%);
+  clip-path: polygon(0 0, 42% 9%, 100% 18%, 100% 89%, 62% 100%, 0 69%);
+}
+.j-sky-tracking {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34%;
+  z-index: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 59% 100%, 59% 64%, 41% 64%, 41% 100%, 0 100%);
+}
+.j-hero-birds { position: absolute; inset: 13% 0 auto; height: 24%; }
+.j-flock { position: absolute; inset: 0; }
+.j-bird { position: absolute; height: 6px; }
+.j-bird::before,
+.j-bird::after {
+  content: "";
+  position: absolute;
+  width: 54%;
+  height: 100%;
+  background: #50362e;
+  clip-path: polygon(0 86%, 16% 34%, 45% 12%, 68% 24%, 100% 70%, 100% 94%, 63% 51%, 43% 40%, 18% 56%);
+}
+.j-bird::before { left: 0; }
+.j-bird::after { right: 0; transform: scaleX(-1); }
+.j-hero-birds[data-flying="true"] .j-flock { animation: j-sky-drift 12s ease-in-out infinite alternate; }
+.j-hero-birds[data-flying="true"] .j-bird {
+  animation: j-wingbeat 1.95s var(--flap-delay) ease-in-out infinite;
+}
+@keyframes j-sky-drift {
+  0% { transform: translate(-12px, 4px); }
+  45% { transform: translate(10px, -10px); }
+  100% { transform: translate(28px, -2px); }
+}
+@keyframes j-wingbeat {
+  0%, 33%, 66%, 100% { transform: scaleY(1); }
+  17%, 49% { transform: scaleY(.34); }
+}
+
+@media (min-width: 760px) and (min-aspect-ratio: 6/5) {
+  .j-hero-stage { width: 100%; }
+  .j-hero-sky { height: 82%; }
+  .j-hero-sun { top: 20%; left: 53%; width: min(24vw, 45dvh); }
+  .j-hero-clouds { top: 9%; left: -4%; width: 108%; height: 44%; }
+  .j-hero-mountains { bottom: 16%; left: -4%; width: 108%; height: 74%; }
+  .j-hero-grove { bottom: 19%; left: -2%; width: 104%; height: 57%; }
+  .j-hero-grove.j-hero-grove-v2 { bottom: 20%; height: 52%; }
+  .j-courtyard {
+    top: 21%;
+    bottom: auto;
+    height: clamp(78dvh, 66.667vw, 96dvh);
+    transform: scale(1.18);
+    transform-origin: 50% 57%;
+  }
+  .j-courtyard.j-courtyard-v2 {
+    --foreground-width: clamp(147dvh, 100vw, 154dvh);
+    --water-edge-width: max(0px, calc((100vw - var(--foreground-width)) / 2));
+    top: 2.5%;
+    height: calc(var(--foreground-width) * 2 / 3);
+    aspect-ratio: auto;
+  }
+  .j-courtyard-v2 .j-courtyard-ground {
+    left: 50%;
+    right: auto;
+    width: var(--foreground-width);
+    translate: -50% 0;
+  }
+  /* Continue the outer water at wide ratios without scaling the building. */
+  .j-courtyard-v2::before,
+  .j-courtyard-v2::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: var(--water-edge-width);
+    background: url(/a/hero/temple-v2-desktop.webp) no-repeat;
+    background-size: max(var(--foreground-width), calc(var(--water-edge-width) * 9)) 100%;
+    scale: -1 1;
+  }
+  .j-courtyard-v2::before { left: 0; background-position: left; }
+  .j-courtyard-v2::after { right: 0; background-position: right; }
+  .j-desktop-temple { display: block; }
+  .j-desktop-temple img {
+    left: 50%;
+    bottom: 43%;
+    translate: -50% 0;
+    height: 49%;
+    width: auto;
+  }
+  .j-temple-flag { bottom: 91.4%; }
+  .j-hero-stage .j-hero-florals { width: 100%; }
+  .j-hero-stage .j-hero-frame img { width: 100%; height: min(31.35vw, 32dvh); }
+  .j-hero-stage .j-hero-copy { top: 1.35%; left: 50%; right: auto; width: min(60%, 580px); translate: -50% 0; }
+  .j-hero-birds { inset: 15% 0 auto; height: 21%; }
+  .j-hero-stage .j-hero-couple { bottom: 10%; left: 50%; width: 13dvh; translate: -50% 0; }
+  .j-hero-stage .j-scroll-cue { bottom: 3%; }
+}
 .j-hero-vignette {
   position: absolute;
   inset: 0;
@@ -168,7 +506,7 @@ main { overflow: clip; }
   pointer-events: none;
   will-change: transform;
 }
-.j-hero-florals > img { position: relative; width: 100%; }
+.j-hero-frame img { position: relative; width: 100%; }
 .j-bells img { position: absolute; top: -1%; width: auto; transform-origin: top center; }
 .j-hero-couple {
   position: absolute;
