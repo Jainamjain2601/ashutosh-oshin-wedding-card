@@ -11,44 +11,42 @@ function ToranPreview({ preview, family }) {
       <img className="j-toran-terrain" src="/a/hero/mountains-v2.webp" alt="" />
       <img className="j-toran-temple" src={`/a/hero/temple-v2-${preview.asset}.webp`} alt="" />
       <span className="j-toran-family deva" lang="hi">{family}</span>
-      <img className="j-toran-trial-art" src={`/a/hero/floral-corners-v2-${preview.asset}.webp`} alt="" />
+      <img className="j-toran-trial-art" src="/a/hero/corner-temple-marble.webp" alt="" />
     </span>
   );
 }
 
 export default function ToranTrials({ family }) {
-  const [active, setActive] = useState(null);
+  const [preview, setPreview] = useState(previews[0]);
   const dialog = useRef(null);
 
   return (
     <section className="j-toran-trials" lang="en" aria-labelledby="toran-title">
       <header>
-        <h1 id="toran-title">Jain corner frame</h1>
-        <p>Ivory lotus carvings, fine gold trim, and white flowers in the existing corner shape.</p>
+        <h1 id="toran-title">Temple marble corners</h1>
+        <p>Warm ivory, carved lotus reliefs, and the same open corner shape.</p>
+        <div className="j-toran-sizes" role="group" aria-label="Preview size">
+          {previews.map(option => (
+            <button key={option.size} type="button" aria-pressed={preview.size === option.size}
+              onClick={() => setPreview(option)}>
+              {option.title}
+            </button>
+          ))}
+        </div>
       </header>
       <div className="j-toran-grid">
-        {previews.map(preview => (
-          <button type="button" className="j-toran-option" key={preview.size}
-            aria-haspopup="dialog" onClick={() => {
-              setActive(preview);
-              dialog.current.showModal();
-            }}>
-            <ToranPreview preview={preview} family={family} />
-            <span className="j-toran-option-copy">
-              <strong>{preview.title}</strong>
-            </span>
-          </button>
-        ))}
+        <button type="button" className="j-toran-option" data-size={preview.size}
+          aria-haspopup="dialog" aria-label={`Enlarge the ${preview.title.toLowerCase()} marble corner preview`}
+          onClick={() => dialog.current.showModal()}>
+          <ToranPreview preview={preview} family={family} />
+        </button>
       </div>
-      <dialog className="j-toran-dialog" ref={dialog}
-        aria-labelledby="toran-dialog-title" onClose={() => setActive(null)}>
-        {active && <>
-          <header>
-            <h2 id="toran-dialog-title">{active.title}</h2>
-            <button type="button" onClick={() => dialog.current.close()}>Close</button>
-          </header>
-          <ToranPreview preview={active} family={family} />
-        </>}
+      <dialog className="j-toran-dialog" ref={dialog} aria-labelledby="toran-dialog-title">
+        <header>
+          <h2 id="toran-dialog-title">{preview.title} preview</h2>
+          <button type="button" onClick={() => dialog.current.close()}>Close</button>
+        </header>
+        <ToranPreview preview={preview} family={family} />
       </dialog>
     </section>
   );

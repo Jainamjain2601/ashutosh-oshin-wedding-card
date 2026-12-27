@@ -84,15 +84,21 @@ main { overflow: clip; }
   background: #faf2e4;
   color: var(--j-wine);
 }
-.j-toran-trials > header { max-width: 94rem; margin: 0 auto 1.5rem; }
+.j-toran-trials > header { max-width: 59rem; margin: 0 auto 1.5rem; }
 .j-toran-trials h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.03; font-weight: 600; }
 .j-toran-trials header p { margin: .55rem 0 0; color: var(--j-ink); font-size: 1.12rem; }
+.j-toran-sizes { display: flex; gap: .4rem; margin-top: 1rem; }
+.j-toran-sizes button {
+  padding: .42rem .9rem;
+  border: 1px solid #d0ad72;
+  border-radius: .35rem;
+  background: #fffaf2;
+  color: var(--j-wine);
+  cursor: pointer;
+}
+.j-toran-sizes button[aria-pressed="true"] { background: var(--j-wine); color: #fffaf2; border-color: var(--j-wine); }
 .j-toran-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(.75rem, 2vw, 1.6rem);
-  max-width: 94rem;
+  max-width: 59rem;
   margin: 0 auto;
 }
 .j-toran-option {
@@ -108,9 +114,11 @@ main { overflow: clip; }
   cursor: zoom-in;
 }
 .j-toran-option:hover { border-color: var(--j-gold); }
-.j-toran-option:focus-visible, .j-toran-dialog button:focus-visible { outline: 2px solid var(--j-wine); outline-offset: 3px; }
-.j-toran-option-copy { display: block; padding: .65rem 1rem .85rem; }
-.j-toran-option-copy strong { font-size: 1.34rem; }
+.j-toran-option[data-size="phone"] { max-width: 28rem; margin-inline: auto; }
+.j-toran-option:focus-visible, .j-toran-sizes button:focus-visible, .j-toran-dialog button:focus-visible {
+  outline: 2px solid var(--j-wine);
+  outline-offset: 3px;
+}
 .j-toran-preview {
   position: relative;
   display: block;
@@ -171,10 +179,6 @@ main { overflow: clip; }
 }
 .j-toran-preview[data-size="phone"] .j-toran-terrain { bottom: 2%; height: 77%; }
 .j-toran-preview[data-size="phone"] .j-toran-family { top: 19%; }
-@media (max-width: 600px) {
-  .j-toran-grid { grid-template-columns: 1fr; }
-}
-
 /* The gate preserves its portrait composition at every width. */
 .j-gate, .j-hero {
   width: 100%;
