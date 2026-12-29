@@ -4,7 +4,7 @@
 
 Check Git before continuing. The invitation preview runs at `http://127.0.0.1:3001`. Work section by section, starting from the temple. Music stays off.
 
-The version chooser is in the top-left corner. Version 1 is the earlier card. `?version=2` opens the new temple composition. `?version=3` shows the temple marble corner frame using Desktop and Phone toggles. Tap the image to enlarge it. Wait for the user's review before applying it to Version 2.
+The version chooser is in the top-left corner. Version 1 is the earlier card. `?version=2` opens the new temple composition. `?version=3` shows the elephant toran preview using Desktop and Phone toggles. The user approved its pale ivory marble finish; it is now used in Version 2. The toran stays at its natural aspect ratio, scales to 90% width on narrow screens, and the V2 heading sits below it on phones. Version 1 retains the original floral frame.
 
 Version 2 reveals the actual hero behind the moving doors. The camera pushes gently from 0.935× to 1× as the doors open, and the frame fades away while the temple stays in place. The temple, stairs, courtyard, lotus lake, and bridge are one foreground per layout, sized at their original proportions. Desktop extends the outer lake edges separately at wide ratios. The side trees and the greener mountains drift at different rates. The clear sky above the temple leaves more space below the title. The gate handoff also works with reduced motion.
 
@@ -31,7 +31,7 @@ The dhwaja is a small rectangular red and ivory pennant, informed by [photograph
 
 The prayer and welcome now share a scalloped arch leading to the peacock bridge. Six event frames read left to right by date. The mandap leads to the name placeholders and gallery. Replace the four dark blanks through photos.main and photos.gallery in content/gandhi-card.js. The countdown ends in the lotus pond scene. Production build passed. Mobile review used Chrome emulation at 320 × 700 and 390 × 844. No physical phone test yet.
 
-Last updated: 22 December 2026. Read this file, then `docs/CODEX_BRIEF.md` and `content/gandhi-card.js` before continuing.
+Last updated: 28 December 2026. Read this file, then `docs/CODEX_BRIEF.md` and `content/gandhi-card.js` before continuing.
 
 ## User direction
 

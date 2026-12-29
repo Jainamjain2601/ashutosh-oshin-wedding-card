@@ -11,7 +11,7 @@ function ToranPreview({ preview, family }) {
       <img className="j-toran-terrain" src="/a/hero/mountains-v2.webp" alt="" />
       <img className="j-toran-temple" src={`/a/hero/temple-v2-${preview.asset}.webp`} alt="" />
       <span className="j-toran-family deva" lang="hi">{family}</span>
-      <img className="j-toran-trial-art" src="/a/hero/corner-temple-marble.webp" alt="" />
+      <img className="j-toran-trial-art" src="/a/hero/corner-elephant-toran-marble-preview.png" alt="" />
     </span>
   );
 }
@@ -23,8 +23,8 @@ export default function ToranTrials({ family }) {
   return (
     <section className="j-toran-trials" lang="en" aria-labelledby="toran-title">
       <header>
-        <h1 id="toran-title">Temple marble corners</h1>
-        <p>Warm ivory, carved lotus reliefs, and the same open corner shape.</p>
+        <h1 id="toran-title">Elephant toran preview</h1>
+        <p>Mirrored ivory marble elephant brackets with a clear center for the family name.</p>
         <div className="j-toran-sizes" role="group" aria-label="Preview size">
           {previews.map(option => (
             <button key={option.size} type="button" aria-pressed={preview.size === option.size}

@@ -192,13 +192,13 @@ function Hero({ sceneRef, scrollYProgress, opening, entered, version }) {
       <motion.div className="j-hero-florals" style={reduced ? undefined : { y: floralY }}
         initial={false} animate={sharedScene ? { opacity: entered ? 1 : 0 } : { opacity: 1 }}
         transition={{ duration: reduced ? 0 : 0.65, ease }}>
-        <TempleBells active={entered && !reduced} />
-        <picture className="j-hero-frame">
-          <source media={wideHero} srcSet="/a/florals-corners.webp" />
-          <img src="/a/florals-top.webp" alt="" />
+        {!sharedScene && <TempleBells active={entered && !reduced} />}
+        <picture className={`j-hero-frame${sharedScene ? " j-hero-frame-v2" : ""}`}>
+          <source media={wideHero} srcSet={sharedScene ? "/a/hero/corner-elephant-toran-marble-preview.png" : "/a/florals-corners.webp"} />
+          <img src={sharedScene ? "/a/hero/corner-elephant-toran-marble-preview.png" : "/a/florals-top.webp"} alt="" />
         </picture>
       </motion.div>
-      <motion.div className="j-hero-copy deva" style={reduced ? undefined : { opacity: titleOpacity }}>
+      <motion.div className={`j-hero-copy deva${sharedScene ? " j-hero-copy-v2" : ""}`} style={reduced ? undefined : { opacity: titleOpacity }}>
         <motion.div initial={false} animate={{ opacity: entered ? 1 : 0, y: entered || reduced ? 0 : 10 }}
           transition={{ duration: reduced ? 0 : 1.15, ease }}>
         <span className="j-eyebrow">{card.invocation}</span>{ornament}

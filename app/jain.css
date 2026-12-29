@@ -487,6 +487,7 @@ main { overflow: clip; }
   }
   .j-temple-flag { bottom: 91.4%; }
   .j-hero-stage .j-hero-florals { width: 100%; }
+  .j-hero-stage .j-hero-frame-v2 { width: 100%; }
   .j-hero-stage .j-hero-frame img { width: 100%; height: min(31.35vw, 32dvh); }
   .j-hero-stage .j-hero-copy { top: 1.35%; left: 50%; right: auto; width: min(60%, 580px); translate: -50% 0; }
   .j-hero-birds { inset: 15% 0 auto; height: 21%; }
@@ -511,6 +512,8 @@ main { overflow: clip; }
   will-change: transform;
 }
 .j-hero-frame img { position: relative; width: 100%; }
+.j-hero-frame-v2 { position: absolute; top: 0; left: 50%; width: 90%; translate: -50% 0; }
+.j-hero-frame-v2 img { height: auto !important; }
 .j-bells img { position: absolute; top: -1%; width: auto; transform-origin: top center; }
 .j-hero-couple {
   position: absolute;
@@ -534,6 +537,7 @@ main { overflow: clip; }
   text-shadow: 0 1px 12px #fff9eee8;
   z-index: 4;
 }
+.j-hero-copy-v2 { top: clamp(7rem, 14%, 9.5rem); }
 .j-eyebrow { display: block; color: var(--j-deep-gold); font-size: clamp(.86rem, 2.2dvh, 1.15rem); letter-spacing: .08em; }
 .j-ornament { display: block; width: min(56%, 230px); height: auto; margin: 1.1rem auto; color: var(--j-gold); }
 .j-hero-copy .j-ornament { width: min(38%, 145px); margin: .1rem auto .25rem; }
