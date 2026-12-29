@@ -131,7 +131,10 @@ main { overflow: clip; }
 .j-toran-preview img { position: absolute; width: 100%; height: auto; }
 .j-toran-preview .j-toran-terrain { bottom: 4%; }
 .j-toran-preview .j-toran-temple { top: 20%; }
-.j-toran-preview .j-toran-trial-art { top: 0; }
+.j-toran-preview .j-toran-trial-art { top: 0; left: 50%; translate: -50% 0; }
+.j-toran-preview[data-toran-size="small"] .j-toran-trial-art { width: 65%; }
+.j-toran-preview[data-toran-size="medium"] .j-toran-trial-art { width: 80%; }
+.j-toran-preview[data-toran-size="large"] .j-toran-trial-art { width: 95%; }
 .j-toran-family {
   position: absolute;
   top: 29%;
@@ -487,7 +490,6 @@ main { overflow: clip; }
   }
   .j-temple-flag { bottom: 91.4%; }
   .j-hero-stage .j-hero-florals { width: 100%; }
-  .j-hero-stage .j-hero-frame-v2 { width: 100%; }
   .j-hero-stage .j-hero-frame img { width: 100%; height: min(31.35vw, 32dvh); }
   .j-hero-stage .j-hero-copy { top: 1.35%; left: 50%; right: auto; width: min(60%, 580px); translate: -50% 0; }
   .j-hero-birds { inset: 15% 0 auto; height: 21%; }
@@ -512,7 +514,7 @@ main { overflow: clip; }
   will-change: transform;
 }
 .j-hero-frame img { position: relative; width: 100%; }
-.j-hero-frame-v2 { position: absolute; top: 0; left: 50%; width: 90%; translate: -50% 0; }
+.j-hero-frame-v2 { position: absolute; top: 0; left: 50%; width: 80%; translate: -50% 0; }
 .j-hero-frame-v2 img { height: auto !important; }
 .j-bells img { position: absolute; top: -1%; width: auto; transform-origin: top center; }
 .j-hero-couple {
