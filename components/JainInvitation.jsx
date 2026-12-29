@@ -189,15 +189,13 @@ function Hero({ sceneRef, scrollYProgress, opening, entered, version }) {
       <div className="j-hero-vignette" />
       <div className="j-sky-tracking" aria-hidden="true"
         onPointerMove={steerBirds} onPointerLeave={recenterBirds} />
-      <motion.div className="j-hero-florals" style={reduced ? undefined : { y: floralY }}
-        initial={false} animate={sharedScene ? { opacity: entered ? 1 : 0 } : { opacity: 1 }}
-        transition={{ duration: reduced ? 0 : 0.65, ease }}>
+      {!sharedScene && <motion.div className="j-hero-florals" style={reduced ? undefined : { y: floralY }}>
         <TempleBells active={entered && !reduced} />
         <picture className="j-hero-frame">
           <source media={wideHero} srcSet="/a/florals-corners.webp" />
           <img src="/a/florals-top.webp" alt="" />
         </picture>
-      </motion.div>
+      </motion.div>}
       <motion.div className="j-hero-copy deva" style={reduced ? undefined : { opacity: titleOpacity }}>
         <motion.div initial={false} animate={{ opacity: entered ? 1 : 0, y: entered || reduced ? 0 : 10 }}
           transition={{ duration: reduced ? 0 : 1.15, ease }}>
