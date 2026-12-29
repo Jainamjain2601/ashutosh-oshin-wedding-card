@@ -4,7 +4,7 @@
 
 Check Git before continuing. The invitation preview runs at `http://127.0.0.1:3001`. Work section by section, starting from the temple. Music stays off.
 
-The version chooser is in the top-left corner. Version 1 is the earlier card. `?version=2` opens the new temple composition. `?version=3` shows the elephant toran preview with Desktop and Phone toggles plus Small, Medium, and Large size controls (65%, 80%, and 95%). The user approved its pale ivory marble finish; Version 2 uses the Medium 80% size on all screens. The V2 heading sits below the toran on phones. Version 1 retains the original floral frame.
+The version chooser is in the top-left corner. Version 1 is the earlier card. `?version=2` opens the new temple composition with the original floral corners and animated bells. `?version=3` keeps the elephant toran preview with Desktop and Phone toggles plus Small, Medium, and Large size controls (65%, 80%, and 95%). Keep the toran files in `public/a/hero/`; the user asked to remove it from Version 2 while retaining the preview in Version 3.
 
 Version 2 reveals the actual hero behind the moving doors. The camera pushes gently from 0.935× to 1× as the doors open, and the frame fades away while the temple stays in place. The temple, stairs, courtyard, lotus lake, and bridge are one foreground per layout, sized at their original proportions. Desktop extends the outer lake edges separately at wide ratios. The side trees and the greener mountains drift at different rates. The clear sky above the temple leaves more space below the title. The gate handoff also works with reduced motion.
 
